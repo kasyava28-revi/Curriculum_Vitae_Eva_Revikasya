@@ -1,0 +1,429 @@
+<!--Rincian Tugas UTS-->
+<!-- Nama           : Eva Revikasya 
+     NIM            : 250401010618
+     Kelas          : IF201
+     Mata Kuliah    : Pemrograman Web
+     Ketentuan halaman web CV
+    1.	Buatlah sebuah halaman website yang berisikan Curriculum Vitae (CV) diri Anda dengan template (CSS & JS, Bootsrap, dsb) serta memiliki susunan konten yang menarik, dengan ketentuan sebagai berikut: (Bobot: 50%)
+        a.	Memiliki image/foto diri sendiri tidak foto teman, dll
+        b.	Minimal terdapat 2 paragraf tentang deskripsi diri atau apapun yang menjelaskan tentang diri Anda.
+        c.	Memiliki tag-tag Heading dan elemen Komentar
+        d.	Memiliki tag-tag untuk Text Formatting
+        e.	Memiliki minimal 3 link internal atau eksternal (bebas menuju ke apapun)
+        f.	Memiliki minimal 3 image/gambar
+        g.	Memiliki minimal 2 tabel
+        h.	Memiliki minimal 2 list
+-->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae | Eva Revikasya</title>
+    <!-- Style untuk CV -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: #333;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #fff;
+            color:black;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .tagline {  
+            display: flex;
+            flex-direction: column;
+            align-items: left;
+            gap: 8px;
+            font-size: 15px;
+        }
+
+        .contact-info {
+           display: flex;
+            flex-direction: column;
+            align-items: left;
+            gap: 8px;
+        }
+
+        .cv-nav {
+            background: rgba(157, 166, 170, 0.985);
+            border-bottom: 1px solid #ccc;
+            padding: 10px 14px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+         }
+
+        .cv-nav a{
+            font-size: 15px;
+            text-decoration: none;
+            color: #00040b;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cv-nav a:hover {
+            background: rgba(137, 146, 150, 0.985);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        h1 {
+            font-size: 35px;
+            color: #01070e;
+        }
+
+        h2 {
+            font-size: 20px;
+            color: #01070e;
+        }
+
+        p {
+            font-size: 15px;
+            color: #120101;
+        }
+        
+        hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 5px 0;
+        }
+
+        .cv-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgb(122, 121, 121);
+            flex-shrink: 0;
+            grid-column: 1 / 2;
+            grid-row: 1 / 3;
+        }
+
+        section {
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 15px;
+            color: #01050a;
+            margin-bottom: 10px;
+        }
+
+        .cv-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .cv-table th {
+            background-color: rgba(137, 146, 150, 0.985);
+            color: black;
+            padding: 10px 14px ;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .cv-table td {
+            background-color: #fff;
+            color: #333;
+            padding: 10px 14px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .galeri-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 15px;
+        }
+
+        .galeri-container img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0,1);
+        }
+
+        .external_link {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            font-size: 15px;
+            text-decoration: none;
+            color: #00040b;
+            margin-bottom: 3px;
+        }
+
+        .external_link:hover { 
+            background: rgba(137, 146, 150, 0.985);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .cv-footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #fff;
+            color: #0c0000;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+       
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <!-- foto profil -->
+        <img src="Foto_Profil.png" alt="Foto Profil" class="cv-photo">
+        
+        <div class="profile-text-container">
+            <!-- informasi profil -->
+            <h1>Eva Revikasya</h1>
+            <p class="tagline"><strong>Mahasiswi Informatika | Universitas Siber Asia</strong></p>
+
+            <!-- kontak informasi -->
+            <p class="contact-info">Email: evarevikasya28@gmail.com | Telepon: 085721129820 | Lokasi: Bekasi, Indonesia</p>
+        </div>
+    </header>
+
+    <hr>
+    <!-- NAVIGASI INTERNAL -->
+    <nav class="cv-nav">
+        <a href="#tentang">Tentang Saya</a>
+        <a href="#pendidikan">Pendidikan</a>
+        <a href="#pengalaman">Pengalaman</a>
+        <a href="#sertifikasi dan pelatihan">Sertifikasi dan Pelatihan</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#hobi">Hobi</a>
+        <a href="#tautan">Tautan</a>
+    </nav>
+
+    <hr>
+
+    <!-- TENTANG SAYA -->
+    <section id="tentang"> 
+        <h3>Tentang Saya</h3>
+        <hr>
+
+        <!-- PARAGRAF 1-->
+        <p>
+            <!-- TEXT FORMATTING -->
+            <em>Mahasiswi</em> Pembelajaran Jarak Jauh jurusan <strong>Informatika</strong> di <strong>Universitas Siber Asia</strong>. Saat ini, saya bekerja sebagai <em>Operator Produksi</em>
+            <em>di PT. Autoliv Indonesia</em>, yang merupakan <em>industri manufaktur otomotif</em> yang bergerak di bidang keselamatan otomotif.
+            Sebelumnya, saya juga pernah bekerja sebagai <em>Operator Produksi</em> di <em>PT. Yamaha Music Manufacturing Asia</em> yang merupakan <em>perusahaan manufaktur alat musik</em>.
+        </p><br>
+
+        <!-- PARAGRAF 2 -->
+        <p>
+            Memiliki minat yang tinggi terhadap <mark>Pengembangan Web</mark> dan terus berupaya mengembangkan kompetensi saya secara berkelanjutan. 
+            Saat ini saya sedang mempelajari dasar-dasar HTML, CSS, dan logika pemrograman untuk membangun fondasi karir yang kuat di bidang <strong>front-end development.</strong> Terbiasa bekerja dengan disiplin yang tinggi, cepat beradaptasi, dan siap berkontribusi dalam proyek pengembangan web profesional.
+        </p>
+    </section>
+
+    <hr>
+
+    <!-- PENDIDIKAN -->
+    <section id="pendidikan">
+        <h3>Riwayat Pendidikan</h3>
+        <hr>
+        <!-- Tabel #1 – Pendidikan -->
+        <!-- Komentar: Tabel riwayat pendidikan formal -->
+          <table class="cv-table">
+            <thead>
+              <tr>
+                <th>Jenjang</th>
+                <th>Institusi</th>
+                <th>Jurusan</th>
+                <th>Tahun</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>S1</td>
+                <td>Universitas Siber Asia</td>
+                <td>PJJ Informatika</td>
+                <td>2025/2026 – kini</td>
+              </tr>
+              <tr>
+                <td>SMK</td>
+                <td>SMKN 1 Tasikmalaya</td>
+                <td>Otomatisasi dan Tata Kelola Perkantoran</td>
+                <td>2021</td>
+              </tr>
+              <tr>
+                <td>SMP</td>
+                <td>SMPN 1 Sukaratu</td>
+                <td>–</td>
+                <td>2018</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+    </section>
+
+    <hr>
+
+    <!-- PENGALAMAN -->
+     <!-- Unordered list pengalaman -->
+    <section id="pengalaman">
+        <h3>Pengalaman</h3>
+        <hr>
+        <!-- Pengalaman kerja -->
+            <ul>
+                <!-- Pengalaman 1 -->
+                <li>
+                    <p><strong>Magang Administratif</strong></p>
+                    <p>Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu &nbsp;·&nbsp;Agustus 2020 – September 2020</p>
+                    <p>Bertanggung jawab dalam pengelolaan dokumen, arsip, dan surat-menyurat. Membantu dalam penyusunan laporan administrasi dan pelayanan publik.</p><br>
+                </li>
+
+                <!-- Pengalaman 2 -->
+                <li>
+                    <p><strong>Operator Produksi</strong></p>
+                    <p>PT. Yamaha Music Manufacturing Asia &nbsp;·&nbsp; Maret 2022 – Desember 2022</p>
+                    <p>Bertanggung jawab dalam proses perakitan dan produksi alat musik untuk memastikan kualitas produk yang dihasilkan sesuai dengan standar kualitas perusahaan.</p><br>
+                </li>
+
+                <!-- Pengalaman 3 -->
+                <li>
+                    <p><strong>Operator Produksi</strong></p>
+                    <p>PT. Autoliv Indonesia &nbsp;·&nbsp; Mei 2023 – Sekarang</p>
+                    <p>Bertanggung jawab dalam proses perakitan dan produksi komponen keselamatan otomotif untuk memastikan kualitas produk yang dihasilkan sesuai dengan standar kualitas perusahaan.</p><br>
+                </li>
+            </ul>
+      </section>
+
+    <hr>
+
+    <!-- SERTIFIKAT KOMPETENSI KEAHLIAN -->
+      <section id="sertifikasi dan pelatihan">
+        <!-- Heading H3 -->
+        <h3>Sertifikasi dan Pelatihan</h3>
+        <hr>
+
+        <!-- Sertifikat Kompetensi Keahlian -->
+        <!-- Tabel sertifikat kompetensi keahlian -->
+          <table class="cv-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Sertifikat</th>
+                <th>Penyelenggara</th>
+                <th>Tahun</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Sertifikat Kompetensi Keahlian</td>
+                <td>BNSP</td>
+                <td>2020</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Sertifikat Kompetensi Keahlian</td>
+                <td>BNSP</td>
+                <td>2021</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Certificate of Employment</td>
+                <td>PT. Yamaha Music Manufacturing Asia</td>
+                <td>2022</td>
+              </tr>
+            </tbody>
+        </table>
+      </section>
+
+    <hr>
+
+   <!-- FOTO TAMBAHAN / GALERI MINI -->
+      <!-- Galeri gambar pendukung -->
+
+        <!-- Heading H3 -->
+        <h3 id="galeri">Galeri Sertifikat Kompetensi dan Surat Keterangan Kerja </h3>
+        <hr>
+        <div class="galeri-container">
+            <!-- Gambar #1 -->
+            <img src="Sertifikat_Kompetensi.jpeg" alt="Sertif kompetensi kiri" align="left">
+            
+            <!-- Gambar #2 -->
+            <img src="Sertifikat_of_Employment.jpeg" alt="Sertif paklaring" align="right">
+
+            <!-- Gambar #3 -->
+            <img src="Sertifikat_Kompetensi2.jpeg" alt="Sertif kompetensi kanan" align="center">
+            <br clear="all">
+        </div>
+      <hr>
+
+      <!-- HOBI -->
+      <!-- Heading H3 -->
+      <h3 id="hobi">Hobi</h3>
+      <hr>
+      
+      <!-- Unordered list hobi -->
+      <!-- Daftar hobi -->
+      <ul style="padding-left:15px;font-size:15px;color:#00040b;line-height:2;margin:0, 0, 15px;">
+        <li>Learning</li>
+        <li>Reading</li>
+        <li>Traveling</li>
+      </ul>
+
+      <hr>
+
+      <!-- TAUTAN EKSTERNAL -->
+      <!-- Tautan media sosial dan portofolio -->
+      <!-- Heading H3 -->
+      <h3 id="tautan">Tautan</h3>
+      <hr>
+
+      <!-- Link Eksternal #1 -->
+      <a href="https://www.linkedin.com/in/evarevikasya/" class="external_link">LinkedIn</a>
+
+      <!-- Link Eksternal #2 -->
+      <a href="https://github.com/kasyava28-revi" class="external_link">GitHub</a>
+
+      <!-- Link Eksternal #3 -->
+      <a href="https://kasyava28-revi.github.io/Portofolio_Sederhana_EvaRevikasya/" class="external_link">Portofolio Sederhana</a>
+
+
+  <!-- FOOTER -->
+  <!-- Komentar: Footer halaman CV -->
+  <footer class="cv-footer">
+   &copy; 2026 EvaRevikasya. All rights reserved. &mdash; Curriculum Vitae
+  </footer>
+
+
+</body>
+</html>
